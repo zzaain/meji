@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #E6E6FA; /* Warna Utama: Lilac */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Card Utama */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(182, 163, 222, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #D6CADD;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Konten Tiap Halaman */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Elemen Visual */
+        .cupcake-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        h1 {
+            color: #6C5B7B;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Tombol Interaktif */
+        .btn {
+            background-color: #B6A3DE; /* Ungu Lilac Tua */
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(182, 163, 222, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #9A84CE;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(182, 163, 222, 0.6);
+        }
+
+        /* Efek Balon Berterbangan */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: #D6CADD;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 17px;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            border-top: 8px solid #B6A3DE;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Utama -->
+    <div class="card">
+        
+        <!-- HALAMAN 1: Pembuka -->
+        <div class="page active" id="page1">
+            <div class="cupcake-icon">🧁</div>
+            <h1>Hai Sayang! 👋</h1>
+            <p>Aku punya sesuatu yang spesial buat kamu hari ini. Coba klik tombol di bawah!</p>
+            <button class="btn" onclick="nextPage(2)">Klik di Sini</button>
+        </div>
+
+        <!-- HALAMAN 2: Ucapan Utama -->
+        <div class="page" id="page2">
+            <div class="cupcake-icon">🎉</div>
+            <h1>Happy Birthday, Meji! 🎂</h1>
+            <p>Yeayyy, Happy Level Up day! Semoga di umur yang baru ini kamu selalu diberikan kebahagiaan, kesehatan, dan semua impianmu bisa tercapai.</p>
+            <button class="btn" onclick="nextPage(3)">Lanjut 💜</button>
+        </div>
+
+        <!-- HALAMAN 3: Kata-Kata Manis -->
+        <div class="page" id="page3">
+            <div class="cupcake-icon">✨</div>
+            <h1>You're My Favorite Person 🌸</h1>
+            <p>Makasih ya udah lahir ke dunia ini dan buat hari-hari Zain jadi jauh lebih berwarna. Meji itu alasan Zain buat selalu tersenyum setiap hari. Tetap jadi Meji yang manis dan ceria yaa!</p>
+            <button class="btn" onclick="nextPage(4)">Lanjut 🔮</button>
+        </div>
+
+        <!-- HALAMAN 4: Permintaan Maaf & Ungkapan Sayang -->
+        <div class="page" id="page4">
+            <div class="cupcake-icon">🥺</div>
+            <h1>Maaf ya Sayang... 🙏</h1>
+            <p>Maaf ya sayang Zain lama ucapinnya, tapi Zain sayang banget sama Meji. Jangan ambek yaa? 💜</p>
+            <button class="btn" onclick="nextPage(5)">Lanjut Lagi ✨</button>
+        </div>
+
+        <!-- HALAMAN 5: Pesan Romantis Akhir -->
+        <div class="page" id="page5">
+            <div class="cupcake-icon">💝</div>
+            <h1>I Love You So Much! ✨</h1>
+            <p>Terima kasih ya udah selalu jadi orang yang paling spesial di hidup aku. Selamat ulang tahun, love! 🫶</p>
+            <button class="btn" onclick="nextPage(1)">Ulangi Lagi</button>
+        </div>
+
+    </div>
+
+    <!-- Script Efek & Navigasi -->
+    <script>
+        // Fungsi pindah halaman
+        function nextPage(pageNum) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Tampilkan halaman tujuan
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        // Fungsi membuat balon lilac berterbangan otomatis
+        function createBalloons() {
+            const colors = ['#D6CADD', '#B6A3DE', '#E6E6FA', '#C3B1E1', '#A899E6'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.classList.add('balloon');
+                    
+                    // Acak posisi, warna, ukuran, dan kecepatan balon
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    const size = Math.random() * 20 + 30;
+                    balloon.style.width = size + 'px';
+                    balloon.style.height = (size * 1.25) + 'px';
+                    balloon.style.animationDuration = Math.random() * 4 + 4 + 's';
+                    
+                    document.body.appendChild(balloon);
+
+                    // Hapus balon setelah selesai animasi agar tidak berat
+                    setTimeout(() => { balloon.remove(); }, 8000);
+                }, i * 400);
+            }
+        }
+
+        // Jalankan efek balon saat website dibuka
+        window.onload = createBalloons;
+    </script>
+</body>
+</html>
